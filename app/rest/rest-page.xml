@@ -1,0 +1,84 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+    navigatingTo="onNavigatingTo"
+    backgroundColor="#0d1117">
+
+    <ActionBar title="Módulo 1: REST API" backgroundColor="#161b22" color="#00e5ff">
+        <NavigationButton text="Volver" android.systemIcon="ic_menu_back"/>
+    </ActionBar>
+
+    <ScrollView>
+        <StackLayout padding="20">
+
+            <!-- Sección GET -->
+            <Label text="Consulta de Post (GET)"
+                color="#00e5ff" fontSize="16" fontWeight="bold" marginBottom="12"/>
+
+            <Label text="ID del Post (1-100):" color="#8b949e" fontSize="13" marginBottom="4"/>
+            <TextField id="tfId" hint="Ej: 1" keyboardType="number"
+                text="{{ postId }}"
+                isEnabled="{{ !isLoading }}"
+                backgroundColor="#161b22" color="white"
+                borderColor="#30363d" borderWidth="1"
+                borderRadius="6" padding="10" marginBottom="16"/>
+
+            <Button text="{{ isLoading ? 'Consultando...' : 'Consultar GET' }}"
+                tap="onGet"
+                isEnabled="{{ !isLoading }}"
+                backgroundColor="#00e5ff" color="#0d1117"
+                fontSize="14" fontWeight="bold"
+                borderRadius="6" padding="12"
+                marginBottom="20"/>
+
+            <!-- Resultado editable -->
+            <StackLayout visibility="{{ hasPost ? 'visible' : 'collapsed' }}">
+
+                <Label text="Resultado (editable):"
+                    color="#00e5ff" fontSize="16" fontWeight="bold" marginBottom="12"/>
+
+                <Label text="Título:" color="#8b949e" fontSize="13" marginBottom="4"/>
+                <TextField text="{{ postTitle }}"
+                    isEnabled="{{ !isLoading }}"
+                    backgroundColor="#161b22" color="white"
+                    borderColor="#30363d" borderWidth="1"
+                    borderRadius="6" padding="10" marginBottom="12"/>
+
+                <Label text="Cuerpo:" color="#8b949e" fontSize="13" marginBottom="4"/>
+                <TextView text="{{ postBody }}"
+                    isEnabled="{{ !isLoading }}"
+                    height="100"
+                    backgroundColor="#161b22" color="white"
+                    borderColor="#30363d" borderWidth="1"
+                    borderRadius="6" padding="10" marginBottom="16"/>
+
+                <!-- Sección PUT -->
+                <Label text="Actualización (PUT)"
+                    color="#00e5ff" fontSize="16" fontWeight="bold" marginBottom="12"/>
+
+                <Button text="{{ isLoading ? 'Enviando...' : 'Actualizar PUT' }}"
+                    tap="onPut"
+                    isEnabled="{{ !isLoading }}"
+                    backgroundColor="#238636" color="white"
+                    fontSize="14" fontWeight="bold"
+                    borderRadius="6" padding="12"
+                    marginBottom="12"/>
+
+                <!-- Estado de la respuesta PUT -->
+                <StackLayout visibility="{{ putStatus != '' ? 'visible' : 'collapsed' }}"
+                    backgroundColor="{{ putSuccess ? '#0d2818' : '#2d1515' }}"
+                    borderRadius="6" padding="12" marginBottom="12">
+                    <Label text="{{ putStatus }}"
+                        color="{{ putSuccess ? '#3fb950' : '#f85149' }}"
+                        fontSize="13" textWrap="true"/>
+                </StackLayout>
+
+            </StackLayout>
+
+            <!-- Error -->
+            <StackLayout visibility="{{ errorMsg != '' ? 'visible' : 'collapsed' }}"
+                backgroundColor="#2d1515" borderRadius="6" padding="12">
+                <Label text="{{ errorMsg }}" color="#f85149" fontSize="13" textWrap="true"/>
+            </StackLayout>
+
+        </StackLayout>
+    </ScrollView>
+</Page>

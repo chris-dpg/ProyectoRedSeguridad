@@ -1,10 +1,33 @@
-<Page navigatingTo="onNavigatingTo" xmlns="http://schemas.nativescript.org/tns.xsd">
-    
-    <ActionBar>
-        <Label text="Home" />
-    </ActionBar>
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+    navigatingTo="onNavigatingTo"
+    backgroundColor="#0d1117">
 
-    <GridLayout>
-        <!-- Add your page content here -->
-    </GridLayout>
+    <ActionBar title="Red y Seguridad" backgroundColor="#161b22" color="#00e5ff"/>
+
+    <StackLayout verticalAlignment="center" horizontalAlignment="center">
+
+        <Label text="Proyecto: Red y Seguridad"
+            fontSize="22" fontWeight="bold" color="white"
+            textAlignment="center" marginBottom="8"/>
+
+        <Label text="FIS - EPN · Programación Móvil"
+            fontSize="13" color="#00e5ff"
+            textAlignment="center" marginBottom="40"/>
+
+        <Button text="Módulo 1: Conectividad REST"
+            tap="goToRest"
+            backgroundColor="#00e5ff" color="#0d1117"
+            fontSize="15" fontWeight="bold"
+            borderRadius="8" padding="14 24"
+            marginBottom="16" width="280"/>
+
+        <Button text="Módulo 3: Almacenamiento Seguro"
+            tap="goToSecrets"
+            backgroundColor="transparent" color="#00e5ff"
+            fontSize="15" fontWeight="bold"
+            borderColor="#00e5ff" borderWidth="2"
+            borderRadius="8" padding="14 24"
+            width="280"/>
+
+    </StackLayout>
 </Page>

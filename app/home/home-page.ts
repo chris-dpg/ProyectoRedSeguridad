@@ -1,15 +1,15 @@
-/*
-In NativeScript, a file with the same name as an XML file is known as
-a code-behind file. The code-behind is a great place to place your view
-logic, and to set up your page’s data binding.
-*/
+import { EventData, Frame } from "@nativescript/core";
 
-import { NavigatedData, Page } from '@nativescript/core'
+export function goToRest(args: EventData) {
+  Frame.topmost().navigate({
+    moduleName: "rest/rest-page",
+    animated: true
+  });
+}
 
-import { HomeViewModel } from './home-view-model'
-
-export function onNavigatingTo(args: NavigatedData) {
-  const page = <Page>args.object
-
-  page.bindingContext = new HomeViewModel()
+export function goToSecrets(args: EventData) {
+  Frame.topmost().navigate({
+    moduleName: "secrets/secrets-page",
+    animated: true
+  });
 }

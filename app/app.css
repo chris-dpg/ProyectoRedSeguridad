@@ -1,5 +1,29 @@
-﻿@import '@nativescript/theme/css/core.css';
-@import '@nativescript/theme/css/default.css';
+﻿Page {
+  background-color: #0d1117;
+  font-family: "Helvetica Neue", sans-serif;
+}
 
-/* Place any CSS rules you want to apply on both iOS and Android here.
-This is where the vast majority of your CSS code goes. */
+ActionBar {
+  background-color: #161b22;
+  color: #00e5ff;
+}
+
+TextField, TextView {
+  background-color: #161b22;
+  color: white;
+  border-color: #30363d;
+  border-width: 1;
+  border-radius: 6;
+  padding: 10;
+  font-size: 14;
+}
+
+Button {
+  border-radius: 6;
+  font-weight: bold;
+  font-size: 14;
+}
+
+Label {
+  color: white;
+}
